@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Monitor de Precios Dinámico",
+  "version": "1.0.2",
+  "description": "Muestra variaciones de precio en valor real y porcentajes en comparación al precio actual.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+},  
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.mercadolibre.com/*",
+        "*://*.mercadolibre.com.ve/*",
+        "*://*.mercadolibre.com.mx/*",
+        "*://*.mercadolibre.com.ar/*",
+        "*://*.mercadolibre.com.co/*",
+        "*://*.amazon.com/*",
+        "*://*.amazon.es/*",
+        "*://*.alibaba.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

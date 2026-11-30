@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>My Tracking List</title>
+  <style>
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+    h2 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 6px;
+    }
+    #product-list {
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .store-section {
+      margin-bottom: 14px; 
+    }
+    .store-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       font-size: 13px;
+       font-weight: 700;
+       padding: 6px 8px;
+       border-radius: 6px;
+       margin-bottom: 8px;
+       background-color: #e5e7eb;
+       color: #111827;
+    }
+    .store.count {
+       font-size: 11px;
+       font-weight: 600;
+       background: rgba(255, 255, 255, 0.75);
+       padding: 2px 6px;
+       border-radius: 999px;
+    }
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    /* Input editable para el titulo */
+    .product-title-input {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      border: 1px solid transparent;
+      background: transparent;
+      width: 100%;
+      border-radius: 4px;
+      padding: 2px 4px;
+      margin-bottom: 2px;
+      box-sixing: border-box;
+      outline: none;
+     }
+    .product-title-input:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+    .product-title-input:focus {
+      background: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    }
+    .delete.btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #9ca3af;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 11px;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+    .delete-btn:hover {
+      color: #dc2626;
+      background-color: #fef2f2;
+      border-color: #fecaca;
+    }
+    .product-url {
+      font-size: 11px;
+      color: #9ca3af;
+      text-decoration: none;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .product-url:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+    .price-info {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .price-current {
+      font-weight: 700;
+      color: #059669;
+    }
+    .history-toggle {
+      background: none;
+      border: none;
+      color: #4b5563;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .history-list {
+      display: none;
+      margin-top: 6px;
+      padding-left: 14px;
+      font-size: 11px;
+      color: #6b7280;
+      border-left: 2px solid #e5e7eb;
+    }
+    .empty-state {
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      padding: 20px 0;
+    }
+    .price-diff {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      margin-left: 4px;
+    }
+    .diff-down {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .diff-up {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .diff-neutral {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <h2>📦 Productos en la mira</h2>
+  <div id="product-list">
+    <div class="empty-state">Cargando productos...</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
